@@ -1,4 +1,4 @@
-import { readInput } from "../src/utils/readInput";
+import { readInput } from "../utils/readInput";
 
 function main() {
   const runPartArg = process.argv[2];
@@ -16,7 +16,7 @@ function main() {
     );
   }
 
-  const input = readInput("08", runTypeArg === "full");
+  const input = readInput("25", "08", runTypeArg === "full");
 
   const parsedInput: ParsedInput = parseInput(input);
 

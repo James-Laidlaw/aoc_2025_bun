@@ -1,4 +1,4 @@
-import { readInput } from "../src/utils/readInput";
+import { readInput } from "../utils/readInput";
 import { init, type Arith, type IntNum } from "z3-solver";
 
 function main() {
@@ -17,7 +17,7 @@ function main() {
     );
   }
 
-  const input = readInput("10", runTypeArg === "full");
+  const input = readInput("25", "10", runTypeArg === "full");
 
   const parsedInput: ParsedInput = parseInput(input);
 

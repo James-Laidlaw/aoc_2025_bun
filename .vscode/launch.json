@@ -2,14 +2,12 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "type": "node",
+      "type": "bun",
       "request": "launch",
       "name": "Debug Bun Script",
-      "runtimeExecutable": "bun",
       "program": "${file}",
-      "runtimeArgs": ["run", "--inspect-wait"],
-      "console": "integratedTerminal",
-      "sourceMaps": true
+      "cwd": "${workspaceFolder}",
+      "args": ["1", "demo"]
     }
   ]
 }

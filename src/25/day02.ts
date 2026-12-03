@@ -1,6 +1,6 @@
-import { readInput } from "../src/utils/readInput";
+import { readInput } from "../utils/readInput";
 
-const input = readInput('02');
+const input = readInput("25", '02');
 
 console.log("Part 1:", solve1(input));
 console.log("Part 2:", solve2(input));

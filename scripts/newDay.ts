@@ -1,39 +1,30 @@
-import { mkdirSync, existsSync, writeFileSync, readFileSync } from "fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { parsePuzzle } from "./puzzle";
 
-const dayArg = process.argv[2];
-if (!dayArg) {
-  console.error("Usage: bun run scripts/newDay.ts <day>");
+const puzzle = parsePuzzle(process.argv[2], process.argv[3]);
+if (!puzzle) {
+  console.error("Usage: bun run new <YY> <day 1-25>");
   process.exit(1);
 }
 
-const day = String(dayArg).padStart(2, "0");
+const { year, day, source } = puzzle;
+const template = readFileSync("src/template/day.ts", "utf8");
+const input = `inputs/${year}/day${day}`;
+const files = {
+  [source]: template.replace("__YEAR__", year).replace("__DAY__", day),
+  [`${input}.txt`]: "",
+  [`${input}demo.txt`]: "",
+};
 
-const src = `src/day${day}.ts`;
-const input = `inputs/day${day}.txt`;
-const inputDemo = `inputs/day${day}demo.txt`;
+mkdirSync(`src/${year}`, { recursive: true });
+mkdirSync(`inputs/${year}`, { recursive: true });
 
-if (!existsSync("src")) mkdirSync("src");
-if (!existsSync("inputs")) mkdirSync("inputs");
-
-const templateDayPath = "scripts/templateDay.ts";
-if (!existsSync(templateDayPath)) throw new Error("template day not found!");
-
-const templateDayContents = readFileSync(templateDayPath, {
-  encoding: "utf-8",
-});
-const processedDayContents = templateDayContents.replaceAll("$$$DAYPLACEHOLDER$$$", `"${day}"`);
-
-if (!existsSync(src)) {
-  writeFileSync(src, processedDayContents);
-  console.log("Created:", src);
-}
-
-if (!existsSync(input)) {
-  writeFileSync(input, "");
-  console.log("Created:", input);
-}
-
-if (!existsSync(inputDemo)) {
-  writeFileSync(inputDemo, "");
-  console.log("Created:", inputDemo);
+for (const [path, contents] of Object.entries(files)) {
+  try {
+    writeFileSync(path, contents, { flag: "wx" });
+    console.log("Created:", path);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+    console.log("Already exists:", path);
+  }
 }

@@ -1,17 +1,16 @@
 {
-  "name": "aoc-2025",
+  "name": "aoc-bun-template",
   "type": "module",
   "scripts": {
-    "day": "bun run",
-    "new": "bun run scripts/newDay.ts"
+    "day": "bun run scripts/runDay.ts",
+    "new": "bun run scripts/newDay.ts",
+    "check": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "latest"
   },
   "dependencies": {
-    "fs": "^0.0.1-security",
-    "tsx": "^4.21.0",
     "z3-solver": "^4.15.4"
   },
   "module": "index.ts",

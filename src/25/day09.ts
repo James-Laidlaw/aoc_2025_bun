@@ -1,5 +1,5 @@
 // it's fun to write bad code sometimes
-import { readInput } from "../src/utils/readInput";
+import { readInput } from "../utils/readInput";
 function main() {
   const runPartArg = process.argv[2];
   const runTypeArg = process.argv[3];
@@ -16,7 +16,7 @@ function main() {
     );
   }
 
-  const input = readInput("09", runTypeArg === "full");
+  const input = readInput("25", "09", runTypeArg === "full");
 
   const parsedInput: ParsedInput = parseInput(input);
 

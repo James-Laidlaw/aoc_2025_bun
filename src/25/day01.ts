@@ -1,6 +1,6 @@
-import { readInput } from "./utils/readInput";
+import { readInput } from "../utils/readInput";
 
-const input = readInput(1);
+const input = readInput("25", 1);
 const demoInp = `L68
 L30
 R48

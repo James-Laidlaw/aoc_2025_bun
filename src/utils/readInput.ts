@@ -1,7 +1,8 @@
-import { readFileSync } from "fs";
+import { readFileSync } from "node:fs";
 
-export function readInput(day: number | string, fullMode: boolean = false): string {
-  const id = typeof day === "number" ? String(day).padStart(2, "0") : day;
-  const modifier = fullMode ? '' : 'demo'
-  return readFileSync(`inputs/day${id}${modifier}.txt`, "utf8").trimEnd();
+export function readInput(year: string, day: number | string, fullMode = false): string {
+  const id = String(day).padStart(2, "0");
+  const modifier = fullMode ? "" : "demo";
+  const input = new URL(`../../inputs/${year}/day${id}${modifier}.txt`, import.meta.url);
+  return readFileSync(input, "utf8").replace(/\r\n/g, "\n").trimEnd();
 }
